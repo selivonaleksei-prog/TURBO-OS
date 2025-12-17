@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="uk" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Turbo Operations OS V2</title>
+    <!-- ReactFlow Styles - CRITICAL FOR FLOWCHART VISIBILITY -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reactflow@11.10.4/dist/style.css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              cyber: {
+                950: '#020617', // Very dark slate (background)
+                900: '#0f172a', // Panel background
+                800: '#1e293b', // Panel hover / borders
+                700: '#334155', // Muted text / lines
+                accent: '#06b6d4', // Cyan-500 (Primary Action)
+                success: '#10b981', // Emerald
+                warning: '#f59e0b', // Amber
+                danger: '#ef4444', // Red
+              }
+            },
+            fontFamily: {
+              mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', "Liberation Mono", "Courier New", 'monospace'],
+              sans: ['ui-sans-serif', 'system-ui', '-apple-system', 'BlinkMacSystemFont', "Segoe UI", 'Roboto', "Helvetica Neue", 'Arial', 'sans-serif'],
+            },
+            spacing: {
+              'golden-1': '1.618rem',
+              'golden-2': '2.618rem',
+              'golden-3': '4.236rem',
+              'golden-4': '6.854rem',
+            },
+            aspectRatio: {
+              'golden': '1.618 / 1',
+              'golden-v': '1 / 1.618',
+            },
+            fontSize: {
+              // Golden Ratio Type Scale (Base 16px)
+              'phi-sm': '0.618rem', 
+              'phi-base': '1rem',
+              'phi-lg': '1.618rem', // ~26px
+              'phi-xl': '2.618rem', // ~42px
+              'phi-2xl': '4.236rem', // ~68px
+              '9px': '0.5625rem' // Custom addition for micro-text
+            },
+            animation: {
+              'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+              'float': 'float 6s ease-in-out infinite',
+            },
+            keyframes: {
+              float: {
+                '0%, 100%': { transform: 'translateY(0)' },
+                '50%': { transform: 'translateY(-10px)' },
+              }
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      /* Global Cyber Grid Background - Subtle & Professional */
+      body {
+        background-color: #020617;
+        background-image: 
+          linear-gradient(rgba(51, 65, 85, 0.07) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(51, 65, 85, 0.07) 1px, transparent 1px);
+        background-size: 50px 50px; /* Adjusted size */
+        background-attachment: fixed;
+      }
+
+      /* ReactFlow Customizations */
+      .react-flow__pane { cursor: grab; }
+      .react-flow__pane:active { cursor: grabbing; }
+      .react-flow__attribution { display: none; }
+      
+      /* Scrollbar - Minimalist */
+      ::-webkit-scrollbar { width: 6px; height: 6px; }
+      ::-webkit-scrollbar-track { background: transparent; }
+      ::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
+      ::-webkit-scrollbar-thumb:hover { background: #475569; }
+
+      /* Glassmorphism Utilities */
+      .glass-panel {
+        background: rgba(15, 23, 42, 0.6); /* cyber-900 with opacity */
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+      }
+      
+      .glass-panel-hover:hover {
+        background: rgba(30, 41, 59, 0.7);
+        border-color: rgba(6, 182, 212, 0.2);
+        box-shadow: 0 0 20px rgba(6, 182, 212, 0.1);
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@18.2.0",
+    "react/": "https://esm.sh/react@18.2.0/",
+    "react-dom": "https://esm.sh/react-dom@18.2.0",
+    "react-dom/": "https://esm.sh/react-dom@18.2.0/",
+    "react-router-dom": "https://esm.sh/react-router-dom@6.22.3?deps=react@18.2.0,react-dom@18.2.0",
+    "lucide-react": "https://esm.sh/lucide-react@0.344.0?deps=react@18.2.0",
+    "uuid": "https://esm.sh/uuid@9.0.1",
+    "reactflow": "https://esm.sh/reactflow@11.10.4?deps=react@18.2.0,react-dom@18.2.0",
+    "reactflow/": "https://esm.sh/reactflow@11.10.4/?deps=react@18.2.0,react-dom@18.2.0",
+    "dagre": "https://esm.sh/dagre@0.8.5",
+    "idb-keyval": "https://esm.sh/idb-keyval@6.2.1",
+    "html-to-image": "https://esm.sh/html-to-image@1.11.11",
+    "sonner": "https://esm.sh/sonner@1.4.3?deps=react@18.2.0,react-dom@18.2.0",
+    "@dnd-kit/core": "https://esm.sh/@dnd-kit/core@6.1.0?deps=react@18.2.0,react-dom@18.2.0",
+    "@dnd-kit/sortable": "https://esm.sh/@dnd-kit/sortable@8.0.0?deps=react@18.2.0,react-dom@18.2.0,react-dom@18.2.0,@dnd-kit/core@6.1.0,@dnd-kit/utilities@3.2.2",
+    "@dnd-kit/utilities": "https://esm.sh/@dnd-kit/utilities@3.2.2?deps=react@18.2.0,react-dom@18.2.0",
+    "@google/genai": "https://esm.sh/@google/genai@^1.33.0",
+    "jspdf": "https://esm.sh/jspdf@2.5.1",
+    "jspdf-autotable": "https://esm.sh/jspdf-autotable@3.8.2?deps=jspdf@2.5.1",
+    "docx": "https://esm.sh/docx@8.5.0",
+    "file-saver": "https://esm.sh/file-saver@2.0.5",
+    "xlsx": "https://esm.sh/xlsx@0.18.5"
+  }
+}
+</script>
+</head>
+  <body class="bg-cyber-950 text-slate-200 antialiased overflow-hidden selection:bg-cyber-accent selection:text-cyber-900 font-sans">
+    <div id="root"></div>
+  </body>
+</html>
